@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Produtos da Bicqueira</title>
+    <link rel="icon" type="image/png" href="macaco.png"> <!-- Em todas as minhas provas ele sempre estará presente sor! -->
+    <link rel="stylesheet" href="styles/estilo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+       <header class="cabecalho">
+        <img class="imagem-cabecalho" src="Bic-Logo.png" alt="Logo da BIC">
+        <div class="texto-cabecalho">
+            <p class="subtitulo">CONTROLE DE ESTOQUE DA BICQUEIRA</p>
+            <h1>Movimentação de produtos</h1>
+            <p>Registre entradas e saídas da famosa BICqueira.</p>
+        </div>
+       </header>
+
+       <section class="formulario">
+        <div class="titulo-secao">
+            <span class="minititulo">NOVA MOVIMENTAÇÃO</span>
+            <h2>Dados do produto</h2>
+        </div>
+
+        <div class="campos">
+            <label class="campo">
+                <span>ID:</span>
+                <input type="text" id="id-produto" placeholder="Ex: 420" autocomplete="off">
+            </label>
+            <label class="campo">
+                <span>Produto:</span>
+                <input type="text" id="nome-produto" placeholder="Isqueiro" autocomplete="off">
+            </label>
+            <label class="campo">
+                <span>Tipo de movimentação:</span>
+                <select id="tipo-movimentacao">
+                    <option value="">Selecione</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saida">Saida</option>
+                </select>
+            </label>
+            <label class="campo">
+                <span>Quantidade:</span>
+                <input type="text" id="quantidade" placeholder="Ex: 1" autocomplete="off">
+            </label>
+            <label class="campo">
+                <span>Responsável:</span>
+                <input type="text" id="responsavel" placeholder="Matuê" autocomplete="off">
+            </label>
+        </div>
+
+        <div class="botoes">
+            <button class="botao-principal" type="button" onclick="criar()">Criar Produto</button>
+            <button class="botao-secundario" type="button" onclick="buscarTodos()">Buscar Produtos</button>
+            <button class="botao-secundario" type="button" onclick="alterar()">Registrar movimentação</button>
+            <button class="botao-excluir" type="button" onclick="deletar()">Deletar</button>
+        </div>
+
+        <p class="mensagem" id="mensagem" role="status"></p>
+       </section>
+    
+       <section class="painel-lista" id="secao-produtos" hidden>
+            <div class="titulo-secao">
+                <span class="minititulo">ESTOQUE</span>
+                <h2>Saldo atual em estoque</h2>
+            </div>
+            <ul id="lista-produtos"></ul>
+       </section>
+    </main>
+
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
